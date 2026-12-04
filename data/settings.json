@@ -1,0 +1,31 @@
+{
+  "access": {
+    "accounts": [
+      {
+        "id": "photoset-1",
+        "label": "Photoset 1",
+        "passwordHash": "pbkdf2-sha256:600000:dbb8c3cca8ad30e71b6153b8387cf8f9:93b03b25294e92febadf399a4e31bf9ce22c31201448e17e48a234762727d9ec",
+        "photoSets": ["set-1"]
+      },
+      {
+        "id": "photoset-2",
+        "label": "Photoset 2",
+        "passwordHash": "pbkdf2-sha256:600000:5e31a6e1a864e8da4c4aa2352bcb9542:9267ac23b16365b61c04bf6d49c7ccabbf0f2867a9ee3b5a3bac2e12469c573b",
+        "photoSets": ["set-2"]
+      },
+      {
+        "id": "all-photos",
+        "label": "Both photosets",
+        "passwordHash": "pbkdf2-sha256:600000:939615528442c7aca1838be63c456a0c:eaa695614f37bfe942e97c66996684c713d9c59c14c962af2e5d4e2231abeb35",
+        "photoSets": ["set-1", "set-2"]
+      }
+    ]
+  },
+  "gallery": {
+    "captions": {
+      "visible": false,
+      "showTitle": true,
+      "showDate": true
+    }
+  }
+}

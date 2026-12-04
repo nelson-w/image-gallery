@@ -1,0 +1,52 @@
+[
+  {
+    "id": "01",
+    "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&h=1000&q=85",
+    "title": "Where the earth exhales",
+    "description": "The last light settles on the peaks. For a moment, the whole world holds its breath.",
+    "date": "2026",
+    "category": "Landscapes",
+    "width": 1400,
+    "height": 1000
+  },
+  {
+    "id": "02",
+    "url": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&h=1320&q=85",
+    "title": "A place to disappear",
+    "description": "A small cabin, a still lake, and nowhere else to be.",
+    "date": "2026",
+    "category": "Places",
+    "width": 1000,
+    "height": 1320
+  },
+  {
+    "id": "03",
+    "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&h=900&q=85",
+    "title": "In the quiet green",
+    "description": "Following the light through an ancient forest.",
+    "date": "2025",
+    "category": "Details",
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "id": "04",
+    "url": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&h=1500&q=85",
+    "title": "Until the stars come out",
+    "description": "Somewhere between the mountain and the sky.",
+    "date": "2025",
+    "category": "Landscapes",
+    "width": 1200,
+    "height": 1500
+  },
+  {
+    "id": "05",
+    "url": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&h=950&q=85",
+    "title": "Softly, the morning",
+    "description": "The countryside waking slowly beneath a veil of gold.",
+    "date": "2025",
+    "category": "Landscapes",
+    "width": 1400,
+    "height": 950
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "06",
+    "url": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&h=880&q=85",
+    "title": "Nothing but the tide",
+    "description": "A study in blue, and the rhythm of returning.",
+    "date": "2025",
+    "category": "Details",
+    "width": 1200,
+    "height": 880
+  },
+  {
+    "id": "07",
+    "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&h=1000&q=85",
+    "title": "The long way home",
+    "description": "Taking the path that asks nothing but a little more time.",
+    "date": "2024",
+    "category": "Places",
+    "width": 1400,
+    "height": 1000
+  },
+  {
+    "id": "08",
+    "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&h=1300&q=85",
+    "title": "A quieter kind of wild",
+    "description": "Small stories from the spaces in between.",
+    "date": "2024",
+    "category": "Details",
+    "width": 1000,
+    "height": 1300
+  },
+  {
+    "id": "09",
+    "url": "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1200&h=900&q=85",
+    "title": "Everything, in its own time",
+    "description": "An invitation to slow down and look a little closer.",
+    "date": "2024",
+    "category": "Places",
+    "width": 1200,
+    "height": 900
+  }
+]
