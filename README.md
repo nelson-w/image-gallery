@@ -152,6 +152,8 @@ Use real generated hashes, not the example placeholders. Account IDs must be uni
 
 Set `gallery.branding.visible` to `false` to hide the STILL. wordmark throughout the entry screen, gallery header and footer, photo viewer, and collection loading/error screen. Set it to `true` to show the wordmark.
 
+Both branding visibility settings are supported by the deployment tests; hiding the wordmark does not require changing or skipping tests.
+
 Set `gallery.pageTitle` to change the browser tab title. It defaults to `"STILL. — A Private Collection"`; if omitted or empty, the title in `index.html` is kept.
 
 Set `gallery.titleImage` to an HTTPS image URL or a path beneath `public/` to show a circular image beside the gallery title. Leave it empty or omit it to show the image icon placeholder instead.
