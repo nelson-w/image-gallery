@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Grid2X2, ImageOff, LockKeyhole, LogOut, Maximize2, X } from "lucide-react";
-import type { Photo } from "@/lib/photos";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Grid2X2, Image as ImageIcon, ImageOff, LockKeyhole, LogOut, Maximize2, X } from "lucide-react";
+import { resolvePhotoUrl, type Photo } from "@/lib/photos";
 import { Brand } from "./brand";
 import { PhotoCaption } from "./photo-caption";
 import { LightboxCaption } from "./lightbox-caption";
+import settings from "@/data/settings.json";
 
 function Photograph({ photo, index, onOpen }: { photo: Photo; index: number; onOpen: (button: HTMLButtonElement) => void }) {
   const [loaded, setLoaded] = useState(false);
@@ -82,7 +83,18 @@ function Lightbox({ photos, initial, onClose }: { photos: Photo[]; initial: numb
   </motion.div>;
 }
 
+function SiteTitleImage({ src }: { src?: string }) {
+  const [failed, setFailed] = useState(false);
+  return <span className="site-title-image" aria-hidden="true">
+    {src && !failed ? <img className="site-title-image-source" src={src} alt="" onError={() => setFailed(true)} /> : <ImageIcon size={19} strokeWidth={1.3} />}
+  </span>;
+}
+
 export function Exhibition({ photos, viewLabel, onLogout }: { photos: Photo[]; viewLabel: string; onLogout: () => void }) {
+  const title = settings.gallery.title?.trim();
+  const titleImage = settings.gallery.titleImage?.trim();
+  const titleImageUrl = titleImage ? resolvePhotoUrl(titleImage) : undefined;
+  const collectionEndText = settings.gallery.collectionEndText ?? "A FEW MOMENTS. AN INFINITE FEELING.";
   const [category, setCategory] = useState("All photographs");
   const [selected, setSelected] = useState<number | null>(null);
   const [compact, setCompact] = useState(false);
@@ -93,17 +105,12 @@ export function Exhibition({ photos, viewLabel, onLogout }: { photos: Photo[]; v
 
   return <>
     <div className="exhibition" inert={selected !== null}>
-      <header className="site-header">
+      <header className={`site-header ${settings.gallery.branding.visible ? "" : "without-brand"}${title ? " with-title" : ""}`}>
         <Brand />
-        <nav aria-label="Main navigation"><a href="#collection" className="nav-active">The collection</a></nav>
+        {title && <h1 className="site-title"><SiteTitleImage src={titleImageUrl} /><span className="site-title-text">{title}</span></h1>}
         <button className="logout" onClick={onLogout} aria-label={`Leave private collection: ${viewLabel}`}><LockKeyhole size={12} strokeWidth={1.5} /><span>{viewLabel}</span><LogOut size={14} strokeWidth={1.4} /></button>
       </header>
       <main>
-        <section className="gallery-intro">
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <h1>The art of<br /><em>paying attention.</em><span className="heading-period">.</span></h1>
-          </motion.div>
-        </section>
         <section id="collection" className="collection" aria-label="Photo collection">
           <div className="collection-toolbar">
             <div className="filters" aria-label="Filter photographs">{categories.map(item => <button key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)} aria-pressed={category === item}>{item}{category === item && <span>{String(filtered.length).padStart(2, "0")}</span>}</button>)}</div>
@@ -113,7 +120,7 @@ export function Exhibition({ photos, viewLabel, onLogout }: { photos: Photo[]; v
             {filtered.map((photo, index) => <Photograph key={photo.id} photo={photo} index={index} onOpen={button => { lastFocused.current = button; setSelected(index); }} />)}
           </div>
           {!filtered.length && <p className="empty-collection">Something beautiful is on its way. Check back soon.</p>}
-          <div className="collection-end"><span /><span className="eyebrow">A FEW MOMENTS. AN INFINITE FEELING.</span><span /></div>
+          <div className="collection-end"><span /><span className="eyebrow">{collectionEndText}</span><span /></div>
         </section>
       </main>
       <footer className="site-footer"><div><Brand /></div><a href="#top" onClick={event => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>BACK TO THE TOP <ArrowLeft size={13} className="back-top-arrow" /></a></footer>

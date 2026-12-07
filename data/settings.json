@@ -22,6 +22,36 @@
     ]
   },
   "gallery": {
+    "pageTitle": "STILL. — A Private Collection",
+    "title": "Hello",
+    "titleImage": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=240&h=240&q=85",
+    "collectionEndText": "A FEW MOMENTS. AN INFINITE FEELING.",
+    "entry": {
+      "sectionLabel": "YOU'RE INVITED",
+      "title": {
+        "firstLine": "Private",
+        "secondLine": "Collection."
+      },
+      "subtitle": "A curated collection of moments.",
+      "description": {
+        "firstLine": "A personal world of places, quiet details, and",
+        "secondLine": "the beauty found in between. Just for you."
+      },
+      "artEyebrow": "AN INVITATION TO SLOW DOWN",
+      "artQuote": {
+        "firstLine": "Some moments",
+        "secondLine": "deserve to be",
+        "emphasis": "kept."
+      },
+      "artFooter": {
+        "tagline": "THE WORLD, A LITTLE MORE QUIETLY.",
+        "photoCount": "01 — 09"
+      },
+      "note": "A private space. A personal perspective."
+    },
+    "branding": {
+      "visible": false
+    },
     "captions": {
       "visible": false,
       "showTitle": true,

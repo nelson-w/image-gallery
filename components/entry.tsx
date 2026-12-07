@@ -3,8 +3,10 @@ import { ArrowRight, LockKeyhole, LoaderCircle } from "lucide-react";
 import { motion } from "motion/react";
 import { Brand } from "./brand";
 import { authenticate, type AccessAccount } from "@/lib/access";
+import settings from "@/data/settings.json";
 
 export function Entry({ onUnlock }: { onUnlock: (account: AccessAccount) => void }) {
+  const copy = settings.gallery.entry;
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -30,20 +32,20 @@ export function Entry({ onUnlock }: { onUnlock: (account: AccessAccount) => void
     <section className="entry-art" aria-label="Mountain landscape in the evening light">
       <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=2000&q=85" alt="Sunlight falling across a dramatic mountain ridge" />
       <div className="entry-shade" />
-      <div className="entry-brand"><Brand light /><span className="eyebrow">A PRIVATE PHOTOGRAPHIC JOURNAL</span></div>
+      <div className="entry-brand"><Brand light /></div>
       <motion.div className="entry-quote" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
-        <span className="eyebrow">AN INVITATION TO SLOW DOWN</span>
-        <p>Some moments<br />deserve to be <em>kept.</em></p>
-        <div className="entry-art-foot"><span>THE WORLD, A LITTLE MORE QUIETLY.</span><span>01 — 09</span></div>
+        <span className="eyebrow">{copy.artEyebrow}</span>
+        <p>{copy.artQuote.firstLine}<br />{copy.artQuote.secondLine} <em>{copy.artQuote.emphasis}</em></p>
+        <div className="entry-art-foot"><span>{copy.artFooter.tagline}</span><span>{copy.artFooter.photoCount}</span></div>
       </motion.div>
     </section>
     <section className="entry-panel">
-      <div className="entry-top"><span className="eyebrow">FOR A SELECT FEW</span><LockKeyhole size={15} strokeWidth={1.3} /></div>
+      <div className="entry-top"><LockKeyhole size={15} strokeWidth={1.3} /></div>
       <motion.div className="entry-content" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }}>
-        <span className="section-marker"><span /> YOU&apos;RE INVITED</span>
-        <h1>Private<br /><em>Collection.</em></h1>
-        <p className="entry-subtitle">A curated collection of moments.</p>
-        <p className="entry-description">A personal world of places, quiet details, and<br className="desktop-break" /> the beauty found in between. Just for you.</p>
+        <span className="section-marker"><span /> {copy.sectionLabel}</span>
+        <h1>{copy.title.firstLine}<br /><em>{copy.title.secondLine}</em></h1>
+        <p className="entry-subtitle">{copy.subtitle}</p>
+        <p className="entry-description">{copy.description.firstLine}<br className="desktop-break" /> {copy.description.secondLine}</p>
         <form onSubmit={enter} className="entry-form">
           <label htmlFor="password">YOUR ACCESS PASSWORD</label>
           <div className={`password-field ${error ? "has-error" : ""}`}>
@@ -53,9 +55,9 @@ export function Entry({ onUnlock }: { onUnlock: (account: AccessAccount) => void
           <div aria-live="polite">{error && <p className="form-error" id="entry-error">{error}</p>}</div>
           <button className="enter-button" disabled={pending} type="submit"><span>{pending ? "Opening the collection" : "Enter Gallery"}</span>{pending ? <LoaderCircle size={17} className="spin" /> : <ArrowRight size={18} strokeWidth={1.4} />}</button>
         </form>
-        <p className="entry-note"><LockKeyhole size={11} /> A private space. A personal perspective.</p>
+        <p className="entry-note"><LockKeyhole size={11} /> {copy.note}</p>
       </motion.div>
-      <footer className="entry-footer"><span>LOOK CLOSER. FEEL MORE.</span><span>© {new Date().getFullYear()} STILL.</span></footer>
+      <footer className="entry-footer"><span>© {new Date().getFullYear()} STILL.</span></footer>
     </section>
   </main>;
 }

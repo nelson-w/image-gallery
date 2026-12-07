@@ -78,7 +78,7 @@ Optional dimensions reserve layout space while loading (default: 1400 x 1000). L
 
 Use an HTTPS image URL, or place files in `public/photos/` and use `"url": "photos/photo.jpg"`. Local image paths resolve beneath the site's deployment directory, including GitHub Pages repository subpaths. All images and metadata are public. External providers must permit direct image display; image-host allowlists and backend proxying no longer apply. The included demonstration photos are served by Unsplash.
 
-Customize the heading in [components/exhibition.tsx](components/exhibition.tsx), the entry screen in [components/entry.tsx](components/entry.tsx), and the design tokens in [styles.css](styles.css).
+The photo collection appears directly below the gallery header. Customize the gallery in [components/exhibition.tsx](components/exhibition.tsx), the entry screen in [components/entry.tsx](components/entry.tsx), and the design tokens in [styles.css](styles.css).
 
 ## Gallery settings
 
@@ -109,6 +109,36 @@ The same [data/settings.json](data/settings.json) contains:
     ]
   },
   "gallery": {
+    "pageTitle": "STILL. — A Private Collection",
+    "title": "",
+    "titleImage": "photos/profile.jpg",
+    "collectionEndText": "A FEW MOMENTS. AN INFINITE FEELING.",
+    "entry": {
+      "sectionLabel": "YOU'RE INVITED",
+      "title": {
+        "firstLine": "Private",
+        "secondLine": "Collection."
+      },
+      "subtitle": "A curated collection of moments.",
+      "description": {
+        "firstLine": "A personal world of places, quiet details, and",
+        "secondLine": "the beauty found in between. Just for you."
+      },
+      "artEyebrow": "AN INVITATION TO SLOW DOWN",
+      "artQuote": {
+        "firstLine": "Some moments",
+        "secondLine": "deserve to be",
+        "emphasis": "kept."
+      },
+      "artFooter": {
+        "tagline": "THE WORLD, A LITTLE MORE QUIETLY.",
+        "photoCount": "01 — 09"
+      },
+      "note": "A private space. A personal perspective."
+    },
+    "branding": {
+      "visible": true
+    },
     "captions": {
       "visible": true,
       "showTitle": true,
@@ -119,6 +149,18 @@ The same [data/settings.json](data/settings.json) contains:
 ```
 
 Use real generated hashes, not the example placeholders. Account IDs must be unique; labels appear in the gallery header, and `photoSets` lists the sets displayed for that password. You can add profiles and photosets by extending these arrays.
+
+Set `gallery.branding.visible` to `false` to hide the STILL. wordmark throughout the entry screen, gallery header and footer, photo viewer, and collection loading/error screen. Set it to `true` to show the wordmark.
+
+Set `gallery.pageTitle` to change the browser tab title. It defaults to `"STILL. — A Private Collection"`; if omitted or empty, the title in `index.html` is kept.
+
+Set `gallery.titleImage` to an HTTPS image URL or a path beneath `public/` to show a circular image beside the gallery title. Leave it empty or omit it to show the image icon placeholder instead.
+
+Set `gallery.title` to text such as `"My photographic journal"` to display a centered title in the gallery header. The title is independent of the branding setting. An empty, whitespace-only, or omitted title hides it and preserves the existing header layout. On narrow screens, the title occupies its own centered row below the wordmark and collection control. Rebuild and redeploy after changing this setting.
+
+Set `gallery.collectionEndText` to change the centered text at the end of the photo collection. It defaults to `"A FEW MOMENTS. AN INFINITE FEELING."` when omitted. Set it to an empty string to leave the decorative lines without text.
+
+Customize the entry-screen copy in `gallery.entry`: `sectionLabel`, both `title` lines, `subtitle`, both `description` lines, `artEyebrow`, the `artQuote` lines and emphasized word, both `artFooter` strings, and `note`. The layout and emphasis remain intact when you change the text. Rebuild and redeploy after editing settings.
 
 Caption settings apply to both the grid and the lightbox:
 
